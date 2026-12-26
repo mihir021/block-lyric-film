@@ -1,0 +1,22 @@
+{
+ "note": "When every word is sung, in film seconds. Numbers only, never the words.",
+ "beat": 0.0,
+ "starts": [
+  [
+   0.25,
+   0.55,
+   0.85,
+   1.15
+  ],
+  [
+   2.35,
+   2.85,
+   3.35,
+   3.85
+  ]
+ ],
+ "ends": [
+  1.5,
+  4.5
+ ]
+}

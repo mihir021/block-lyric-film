@@ -1,0 +1,112 @@
+{
+ "about": "Model of a plan. Words only as line.word numbers. The 5 s sample film shows a simpler version of it. tools/blocklyric/plan.py checks a plan before anything is built.",
+ "feeling": "dizzy, then free",
+ "story": "Somebody falls out of his own life and finds that the way goes on.",
+ "people": [
+  {
+   "name": "Nilo",
+   "wants": "to stop falling",
+   "look": "plum hair, moss jacket, long sunflower scarf"
+  }
+ ],
+ "opening": {
+  "recipe": "fall",
+  "first_picture": "face to the lens, head over heels in a shaft of blocks, light above him",
+  "moves_from_frame_0": "walls and lamps race past, arms and legs row",
+  "question": "where does he land?",
+  "first_word_by": 0.25
+ },
+ "beats": [
+  {
+   "words": "1.1-1.2",
+   "means": "he goes down fast",
+   "see": "walls of six layers race past, two words fall beside him",
+   "act": "claws at the walls, gasps at the lens",
+   "place": "shaft",
+   "words_on": "loose bulbs that fall beside him",
+   "camera": "falls with him, straight down",
+   "colour": "dark earth, warm lamps"
+  },
+  {
+   "words": "1.3-1.4",
+   "means": "deeper, and it becomes fun",
+   "see": "icy layer, light from below",
+   "act": "lets go, spreads his arms, laughs",
+   "place": "shaft",
+   "words_on": "icy sparks in the next layer",
+   "camera": "falls, slow roll",
+   "colour": "ice blue, warm lamps"
+  },
+  {
+   "words": "2.1",
+   "means": "the first way opens",
+   "see": "he bursts out of a heap of leaves and runs",
+   "act": "bursts out of the leaves and shakes them off",
+   "place": "spring land",
+   "words_on": "dark plank over the birch gate",
+   "camera": "from straight down to level, then forward",
+   "colour": "green, peach sky"
+  },
+  {
+   "words": "2.2",
+   "means": "and another",
+   "see": "pink trees behind the gate",
+   "act": "ducks under blossom branches, scarf catches petals",
+   "place": "blossom land",
+   "words_on": "blossom gate, seen through the first one",
+   "camera": "forward through the gate",
+   "colour": "pink"
+  },
+  {
+   "words": "2.3",
+   "means": "and another",
+   "see": "autumn behind the gate",
+   "act": "jumps over a pumpkin cart, touches the board",
+   "place": "amber land",
+   "words_on": "two lanterns under the amber gate",
+   "camera": "forward through the gate",
+   "colour": "amber"
+  },
+  {
+   "words": "2.4",
+   "means": "it does not end",
+   "see": "snow behind the gate, big square sun at the end of the way",
+   "act": "slides on the ice into the light",
+   "place": "snow land",
+   "words_on": "ice beam before the sun",
+   "camera": "forward",
+   "colour": "white, gold"
+  }
+ ],
+ "cuts": [
+  {
+   "at": 1.75,
+   "recipe": "one-world",
+   "carry": "the person",
+   "next_seen_before": true
+  },
+  {
+   "at": 3.63,
+   "recipe": "gate",
+   "carry": "line of flight",
+   "next_seen_before": true
+  },
+  {
+   "at": 4.25,
+   "recipe": "gate",
+   "carry": "line of flight",
+   "next_seen_before": true
+  }
+ ],
+ "ending": {
+  "last_word": "2.4",
+  "name": "no name in the 5 s sample; in a film: written in the snow by his scarf after the last word"
+ },
+ "openings_tried": [
+  "fall through the layers of the earth, face first: 22",
+  "burst out of a frozen lamp: 19",
+  "street folds up behind a runner: 18",
+  "through a wet painting: 17",
+  "giant hand lifts the well: 15"
+ ]
+}

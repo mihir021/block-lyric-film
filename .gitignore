@@ -1,0 +1,8 @@
+.venv
+__pycache__/
+*.pyc
+# Films, songs and words stay on your computer
+projects/
+analysis/*/sheets/
+*.log
+.DS_Store

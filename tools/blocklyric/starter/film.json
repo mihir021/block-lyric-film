@@ -1,0 +1,45 @@
+{
+ "name": "block-lyric-NAME",
+ "fps": 30,
+ "fps_out": 60,
+ "bpm": 120,
+ "beats": 4,
+ "bars": 3,
+ "length": 5.0,
+ "frames": 150,
+ "square": false,
+ "loop": false,
+ "picture_loop": false,
+ "loop_melt": 0,
+ "song_start": 0.0,
+ "beat0": 0.0,
+ "effects_under_song": 9,
+ "note": "film seconds = song seconds minus song_start. Everything counts film frames of 1/30 s; fps_out 60 renders the half frames too. Never store song words here",
+ "title": [
+  "",
+  "Your name"
+ ],
+ "line_times": [
+  0.25,
+  2.35
+ ],
+ "placeholder": [
+  "Down the blue well",
+  "Every gate stands open"
+ ],
+ "scenes": {
+  "a": [
+   [
+    0,
+    150
+   ]
+  ]
+ },
+ "seams": [],
+ "joints": {},
+ "hard_cuts": [],
+ "credit": {
+  "artist": "Your name",
+  "comment": "Video made with block-lyric-film. Song: its owners."
+ }
+}

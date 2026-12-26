@@ -54,3 +54,6 @@ Open the folder in your AI tool, give it your song file and the words (text or s
 
 ## Rights
 You bring your own song and are responsible for the rights to it. Songs, words and films stay on your computer (`projects/` is git-ignored). All block models are our own. No files of any game are used, and this is not connected to Mojang or Microsoft.
+
+## Licence
+[MIT](LICENSE): use, change and share this kit freely, just keep the licence text with it. It covers the kit, not the songs you use with it.

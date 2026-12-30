@@ -21,6 +21,8 @@
 | `page` | the world is folded, turned, stacked, a pop-up book, stage flats turning | parent the set to an empty and turn it |
 | `scale` | (the one case where we fly backwards; or inwards: a thing grows until it is a world) we pull back and all of it was small: on a table, in a hand, on somebody's hat | world in a second, larger set; the hand that holds it acts |
 | `match` | same shape and place in the picture, other thing: moon and plate, wheel and flower | both scenes: same screen position, size, brightness; check with a two-picture sheet |
+| `rooms` | the hero walks on, walls pass the lens quickly, every room is another world | one file: boxes in a row, `way(t)` quick through the walls and slow in the rooms, camera keeps hero and distance |
+| `mirror` | the reflection is another person or place; he jumps, the lens rolls half round and goes through | above and below in one file, the lower one turned by 180 degrees; next scene unrolls the same way |
 | `wall` | the wall of blocks of `joints.py` | only if nothing else works, at most one in four, and never two in a row |
 | `hard` | an honest cut on a hard beat | list it in `film.json` `hard_cuts`; at most one or two in a film |
 

@@ -31,3 +31,5 @@ Write **five** openings for the song, each in three lines (first picture / what 
 | --- | --- |
 | Fairytale, Lanternvale, Self Aware | wide places with slow camera (too weak, do not repeat) |
 | sample in the starter kit | fall |
+| Lantern | a lamp pops out of his mouth, whip round after it |
+| Umbrella | straight down with the rain onto an umbrella with the word on it, over its rim to the face |

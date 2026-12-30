@@ -246,7 +246,10 @@ def main():
                 for _, w in (x for v_ in boxes.values() for x in v_):
                     n = round(t * 30) - w["first"]
                     if -14 <= n < len(w["box"]) + 12:
-                        x0, x1, y0, y1 = (np.array(w["box"][min(max(n, 0), len(w["box"]) - 1)][:4]) * W / 1080 + (-5, 5, -5, 5)).astype(int).tolist()
+                        b = w["box"][min(max(n, 0), len(w["box"]) - 1)]
+                        if b is None or b[0] is None:                                                  # outside the picture at this moment
+                            continue
+                        x0, x1, y0, y1 = (np.array(b[:4]) * W / 1080 + (-5, 5, -5, 5)).astype(int).tolist()
                         cv2.rectangle(im, (x0, y0), (x1, y1), (128, 128, 128), -1)
                 cv2.putText(im, f"group {i}", (5, H - 8), 0, .5, (0, 0, 0), 3)
                 cv2.putText(im, f"group {i}", (5, H - 8), 0, .5, (255, 255, 255), 1)

@@ -11,6 +11,21 @@
 - If a scene must stay in one place: `fly.arc()` 4 to 8 degrees a second round the words, plus something close moving in front.
 - Always `S.Fly(tight=True)`; close keys overshoot without it.
 
+## Rush and rest: the camera of the video the user called "too much good" (measured 2026-12-30)
+Technique only; its places, people and pictures stay with its maker. Pace: median 1.5, mean 2.0, **3.8 to 5.0 at the changes, .8 to 1.6 while somebody acts**. Not the average makes it exciting but the difference.
+
+| Move | How | Good for |
+| --- | --- | --- |
+| rest | side-on or front, hero small to middle, one huge simple shape behind (moon, sun), slow push of 1 to 3 blocks a second | the feeling of a line; at least every 8 s |
+| lift through the ground | the lens sinks or rises past a cut through soil or floors, words ride along with it | from one level to the next without a cut |
+| rolled dive | roll 30 to 60 degrees while flying through a door, a window, a car; settle in .3 s | after a rest, never two in a row |
+| the hero stays, the world changes | hero keeps place and size in the picture, a wall passes every .8 to 1.5 s and behind it is another world with another main colour | lists, "I tried everything" |
+| race back | 50 to 100 blocks backwards in 1.3 s; all of it was part of one big thing | the surprise in the middle |
+| straight down, then tilt up | top view of a pattern that spreads from the feet, then in 1 s down behind the two and up to the horizon | the end: from pattern to people to sky |
+
+- Every part has **one main colour** and the next part a clearly different one.
+- Pitch, roll and speed settle before the word is complete; the word is part of a surface (umbrella, sign, label, paving, cloud).
+
 ## The 60 is guaranteed by four things
 1. `"fps_out": 60` in `film.json`. `film.py` then renders every half frame in Blender. Nothing is doubled or invented by an interpolator. All times in plans and scripts stay in seconds or in 30ths.
 2. **Every movement is a smooth function of the time t**, which may be 1.5 frames. Never `int(t*30)`, never `random()` without a fixed seed, no simulation, no key that jumps. Turning past 360 degrees: let the angle grow on.

@@ -26,6 +26,17 @@
 - Angles from a matrix (`T.degrees`) or a somersault that goes back from 360 to 0 spin round in the half frames: keep them close to the frame before (`near_turn` in place_e.py).
 - Sideways swing of the lens (1.3 blocks, 1.25 rad/s) gives a calm sky pace; roll and slow forward flight hardly count.
 
+## From "Umbrella" (2026-12-30)
+- Ambient light of a scene (`build(name, p, (r, g, b))`) counts about 4.6 times: above .08 a bright place washes out. First lower it, then lower the light of the single colours, last touch the lamps.
+- Words in a fast fall or on a quick lens moved 60 px a frame: let them ride (`T.keyed(T.empty(..))` as root, `move=` in the crowd, `P.check(name, root)`), at the speed of the lens or a little less.
+- A word made of small coloured things in front of many small coloured things cannot be read, also when `check` says so. Give it a calm plate of its own (cloud, board, dark back of the letter) and one flat colour.
+- White letters in front of a low sun disappear: dark letters there, and a sun that is yellow and not white.
+- Offsets that follow a swinging lens: use the same function for lens and thing (`side(t)`), otherwise the word drifts out of the picture.
+- A big cover right in front of the lens (door, umbrella, pane) must stay in front of it: if the lens passes through it, there are empty pictures at the seam.
+- Two versions of a place (grey and coloured) that switch with a small pop along a wave are cheap and very effective. Same grid, one crowd each.
+- Tell blind judges nothing and give them ten pictures a line with the words covered; four are too few for an act.
+- To send a finished film in a chat with a 30 MB limit: HEVC at about 5.6 Mbit/s, `-tag:v hvc1`, AAC sound at 192 kbit/s; the master stays as it is.
+
 ## From the films before
 - **The scene must act out the line and its feeling**, not only show a nice place with the words in it. Refused by the user: a field for a morning line, a mine cart for a line about missing somebody. Test: hide the words, can one still guess the line? Two independent ratings per line (says it / feels like the music / scenery) found the same weak lines as the user.
 - The last word before a fast camera move needs at least .3 s to be read.

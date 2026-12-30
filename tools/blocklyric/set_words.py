@@ -60,7 +60,7 @@ def fit(rows, starts, ends):
 
 def main():
     p = os.path.join(timing.PROJECT, "word_times.json")
-    T = json.load(open(p))
+    T = json.load(open(p, encoding="utf-8"))
     txt = os.path.join(timing.PROJECT, "lyrics", "lyrics.txt")
     own = os.path.exists(txt)
     rows = rows_of(open(txt, encoding="utf-8-sig").read() if own else timing.PLACEHOLDER)
@@ -70,7 +70,7 @@ def main():
     print("words from", "lyrics.txt" if own else "film.json (placeholder)", "| lines", len(lines), "| words", " ".join(str(len(l["words"])) for l in lines), "|", "; ".join(told) or "every word on its own time")
     if "--check" not in sys.argv:
         out = os.path.join(timing.PROJECT, "lyrics", "aligned.json")
-        json.dump({"words_from": "lyrics.txt" if own else "placeholder", "beat": T["beat"], "lines": lines}, open(out, "w"), indent=1, ensure_ascii=False)
+        json.dump({"words_from": "lyrics.txt" if own else "placeholder", "beat": T["beat"], "lines": lines}, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("written:", os.path.relpath(out, timing.PROJECT))
 
 

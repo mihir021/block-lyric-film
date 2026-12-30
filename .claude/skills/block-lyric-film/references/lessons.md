@@ -18,6 +18,14 @@
 - `S.Fly(soft=...)` smooths the path of the camera, it is not blur; a test board with a jump per frame needs `soft=0`.
 - `film.py render` keeps finished pictures. After a change in a scene remove that scene's folder in `build/final60-*/`, otherwise the old pictures stay in the film.
 
+## From "Lantern" (2026-12-29)
+- `check` and `gate.py` do not notice a word that sits **inside** a wall: `Town.w.fill` starts at the whole block (`int(y)`), so a board at y - .5 can be swallowed. Count the words of every line on the pictures.
+- Both scenes of a seam need the same background and the same big things (trunk, city, ice), not only the same camera: render frames mid-3 to mid+2 from both and compare. A word that is still lit in the first scene at the seam pops away.
+- Name the words `P.crowd("line 2.3", ...)`: the gate reads the line number from the name.
+- Through a light into the next place: a pane with a wooden frame that opens early, never a flat colour for more than three pictures.
+- Angles from a matrix (`T.degrees`) or a somersault that goes back from 360 to 0 spin round in the half frames: keep them close to the frame before (`near_turn` in place_e.py).
+- Sideways swing of the lens (1.3 blocks, 1.25 rad/s) gives a calm sky pace; roll and slow forward flight hardly count.
+
 ## From the films before
 - **The scene must act out the line and its feeling**, not only show a nice place with the words in it. Refused by the user: a field for a morning line, a mine cart for a line about missing somebody. Test: hide the words, can one still guess the line? Two independent ratings per line (says it / feels like the music / scenery) found the same weak lines as the user.
 - The last word before a fast camera move needs at least .3 s to be read.

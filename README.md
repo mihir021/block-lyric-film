@@ -11,7 +11,7 @@ The sample is 5 seconds with placeholder words and no sound: [watch it in 60 FPS
 ## What you need
 - An AI coding tool: Claude Code (finds the skill and helpers by itself), Codex, or another one that can run commands
 - [Blender 5.3](https://www.blender.org/download/), ffmpeg 6 or newer, Python 3.11
-- Linux or macOS; on Windows use WSL. Made and tested on Linux only
+- Linux, macOS or Windows (no WSL needed, see "On Windows")
 - About 15 GB of free disk for a film. 30 seconds took about an hour to render on a laptop with a 4 GB graphics card
 
 ## Set up
@@ -33,6 +33,21 @@ export BLOCKLYRIC_PROJECT=block-lyric-lab-test
 .venv/bin/python -I tools/blocklyric/gate.py --draft
 ```
 The gate should show only PASS and note lines, and end with `NOT READY: 17 questions`: those are answered by looking at the film.
+
+## On Windows
+`bl.cmd` in the main folder does what the `.sh` files and `.venv/bin/python -I tools/blocklyric/` do elsewhere. In PowerShell:
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.\bl setup
+.\bl new_film.py lab-test --sample
+$env:BLOCKLYRIC_PROJECT = "block-lyric-lab-test"
+.\bl film.py render --draft
+.\bl film.py join --draft
+.\bl film.py words
+.\bl gate.py --draft
+```
+Scenes: `.\bl look a a01 "0,6,12" 270`, `.\bl check a`, `.\bl shot a --range 0:150 --halves` (number lists in quotes). All commands: [win.py](tools/blocklyric/win.py).
 
 ## Make your film
 Open the folder in your AI tool, give it your song file and the words (text or screenshot), and write:

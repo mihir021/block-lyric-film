@@ -165,7 +165,7 @@ def load():
     d = os.path.join(PROJECT, "lyrics")
     timed = os.path.join(d, "aligned.json")
     if os.path.exists(timed):
-        got = json.load(open(timed))
+        got = json.load(open(timed, encoding="utf-8"))
         return {"source": "aligned.json", "lines": got["lines"], **({"beat": got["beat"]} if "beat" in got else {})}
     for name, fn in (("lyrics.lrc", read_lrc), ("lyrics.srt", read_srt)):
         p = os.path.join(d, name)

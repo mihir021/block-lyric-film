@@ -52,6 +52,7 @@ if not FIRST_FILM:
     MELT = CONFIG.get("loop_melt", 0)
 SQUARE = CONFIG.get("square", True)
 SUB = {False: CONFIG.get("fps_out", 30) // 30, True: 1}                       # draft? -> pictures per film frame
+SHOT = [sys.executable, "-X", "utf8", "-I", os.path.join(HERE, "win.py"), "shot"] if os.name == "nt" else [os.path.join(HERE, "shot.sh")]
 SIZE = {False: (1080, 14), True: (360, 6)}                                    # draft? -> width, samples
 
 
@@ -81,7 +82,7 @@ def inset(name, what, frames, *options, place="c", **env):
     d = os.path.join(PROJECT, "build", name + KEY)
     left = [f for f in frames if not os.path.exists(f"{d}/{f:05d}.exr")]
     if left:
-        cmd = [os.path.join(HERE, "shot.sh"), place, "--frames", ",".join(map(str, left)), *options, "--exr", "--polite", "--out", d]
+        cmd = [*SHOT, place, "--frames", ",".join(map(str, left)), *options, "--exr", "--polite", "--out", d]
         r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, **env})
         if r.returncode:
             sys.exit(r.stdout[-1500:] + r.stderr[-500:])
@@ -119,7 +120,7 @@ def word_file(place):
 def check_words(places):
     """Look through the camera at every word (no pictures, about 15 seconds a place) and keep where each one stands."""
     for p in places:
-        r = subprocess.run([os.path.join(HERE, "shot.sh"), p, "--check"], capture_output=True, text=True, env={**places_env(), "BLOCKLYRIC_BOXES": word_file(p)})
+        r = subprocess.run([*SHOT, p, "--check"], capture_output=True, text=True, env={**places_env(), "BLOCKLYRIC_BOXES": word_file(p)})
         told = [x.strip() for x in r.stdout.splitlines() if "CHECK" in x or x.startswith(("words to check", "all words"))]
         print(f"place {p}:", "\n   ".join(told) if told else "failed\n" + r.stdout[-1500:] + r.stderr[-500:], flush=True)
 
@@ -143,7 +144,7 @@ def render(places, draft, chunk):
                 break
             run = todo[:chunk]
             t = time.time()
-            cmd = [os.path.join(HERE, "shot.sh"), p, "--frames", ",".join(map(str, run)), "--size", str(w), "--samples", str(samples), "--sub", str(SUB[draft]), "--polite", "--out", folder(p, draft)]
+            cmd = [*SHOT, p, "--frames", ",".join(map(str, run)), "--size", str(w), "--samples", str(samples), "--sub", str(SUB[draft]), "--polite", "--out", folder(p, draft)]
             r = subprocess.run(cmd, capture_output=True, text=True, env=env)
             left = len(missing(p, draft))
             print(f"place {p}: {run[0]}-{run[-1]}, {(time.time() - t) / max(len(run), 1):.2f} s/frame, {left} left", flush=True)

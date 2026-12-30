@@ -10,7 +10,6 @@
 Existing files are skipped, so a stopped render carries on where it was. --exr saves scene-linear EXR.
 """
 import argparse
-import fcntl
 import importlib
 import os
 import sys
@@ -42,6 +41,7 @@ a.add_argument("--polite", action="store_true", help="long final render: gives w
 o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 import bpy  # noqa: E402
+import locks  # noqa: E402
 import mats  # noqa: E402
 
 t = time.time()
@@ -81,15 +81,15 @@ def give_way(longest=12.0):
     end = time.time() + longest
     while time.time() < end:
         try:
-            fcntl.flock(want, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            fcntl.flock(want, fcntl.LOCK_UN)
+            locks.lock(want, wait=False)
+            locks.unlock(want)
             return
         except OSError:
             time.sleep(.15)
 
 
 if not o.polite and not o.nolock:
-    fcntl.flock(want, fcntl.LOCK_SH)
+    locks.lock(want, shared=True)
 t = time.time()
 for k, f in enumerate(todo):
     if o.polite and not o.force and os.path.exists(f"{o.out}/{f:05d}.{ext}"):
@@ -97,7 +97,7 @@ for k, f in enumerate(todo):
     if not o.nolock:
         if o.polite:
             give_way()
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        locks.lock(lock)
     s.frame_set(f // o.sub, subframe=f % o.sub / o.sub)
     im = s.render.image_settings
     if o.exr:
@@ -117,7 +117,7 @@ for k, f in enumerate(todo):
     bpy.ops.render.render(write_still=True)
     os.replace(part, f"{o.out}/{f:05d}.{ext}")
     if not o.nolock:
-        fcntl.flock(lock, fcntl.LOCK_UN)
+        locks.unlock(lock)
         time.sleep(0.02)
 n = len(todo)
 print(f"PLACE {o.place}: {n} frames in {time.time() - t:.1f}s ({(time.time() - t) / max(n, 1):.2f} s/frame), {len(frames) - n} already there", flush=True)

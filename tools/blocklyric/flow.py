@@ -15,8 +15,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = os.path.join(HERE, "..", "..", "projects", os.environ["BLOCKLYRIC_PROJECT"])
 sys.path[:0] = [HERE, os.path.join(FILM, "blender")]
-scenes = json.load(open(os.path.join(FILM, "film.json")))["scenes"]
-last = json.load(open(os.path.join(FILM, "film.json")))["frames"] - 1
+scenes = json.load(open(os.path.join(FILM, "film.json"), encoding="utf-8"))["scenes"]
+last = json.load(open(os.path.join(FILM, "film.json"), encoding="utf-8"))["frames"] - 1
 
 
 def moved(c, f, d):
